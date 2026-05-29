@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "author": "Ahmet Hasan İmre",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -14.36, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -91.2,
+      "left": -180.9,
+      "rotate": 270,
+      "attrs": {}
+    },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -176, "left": 44, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 190.7, "left": -173, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 77, "left": 163.2, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -13.2,
+      "left": 176.6,
+      "attrs": { "color": "white" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw1",
+      "top": 210.2,
+      "left": 128.1,
+      "rotate": 180,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "h0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "h48", "v153.6", "h19.2" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "h220.8", "v-0.1" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-86.4", "v326.5" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h57.6", "v192.2" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h48", "v163.5" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v-124.8", "h114.8", "v-67.2", "h-9.6" ] ],
+    [ "relay1:GND", "esp:GND.2", "black", [ "h-38.4", "v-38.8" ] ],
+    [ "relay1:VCC", "esp:3V3", "red", [ "h0" ] ],
+    [ "relay1:IN", "esp:5", "green", [ "h-38.4", "v38.2" ] ],
+    [ "led1:C", "esp:GND.2", "green", [ "v0" ] ],
+    [ "led1:A", "esp:2", "green", [ "v38.4", "h-105.6", "v96" ] ],
+    [ "sw1:3", "esp:GND.3", "green", [ "v-124.8", "h-0.2" ] ],
+    [ "sw1:2", "esp:4", "green", [ "v-67.2", "h-0.1" ] ]
+  ],
+  "dependencies": {}
+}
